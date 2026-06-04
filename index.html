@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>V&Z MODE — Catálogo Oficial 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #7a6330;
+    --black: #080808;
+    --surface: #0f0f0f;
+    --surface-2: #161616;
+    --white: #f5f0e8;
+    --text-muted: #8a8070;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.3s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-tag {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 70% 60% at 50% 40%, rgba(120,90,20,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 20% 80%, rgba(80,60,10,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 40% at 80% 20%, rgba(100,75,15,0.10) 0%, transparent 50%);
+  }
+  .hero-noise {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .hero-lines {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 14vw, 180px);
+    line-height: 0.88;
+    text-align: center;
+    letter-spacing: 8px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+  .hero-title .amp {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.6em;
+    color: var(--gold);
+    display: inline-block;
+    transform: translateY(0.05em);
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    letter-spacing: 4px;
+    color: var(--text-muted);
+    margin-top: 28px;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+  .hero-divider {
+    width: 120px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 28px auto;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+  .hero-season {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 48px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s forwards;
+  }
+  .hero-scroll span {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  .hero-corner {
+    position: absolute;
+    width: 50px; height: 50px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.4;
+  }
+  .hero-corner.tl { top: 120px; left: 48px; border-width: 1px 0 0 1px; }
+  .hero-corner.tr { top: 120px; right: 48px; border-width: 1px 1px 0 0; }
+  .hero-corner.bl { bottom: 48px; left: 48px; border-width: 0 0 1px 1px; }
+  .hero-corner.br { bottom: 48px; right: 48px; border-width: 0 1px 1px 0; }
+
+  /* ── ABOUT STRIP ── */
+  #about {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 48px;
+  }
+  .about-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr;
+    gap: 0;
+  }
+  .about-col {
+    padding: 0 48px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .about-col.visible { opacity: 1; transform: none; }
+  .about-col:first-child { padding-left: 0; }
+  .about-col:last-child { padding-right: 0; }
+  .about-sep { background: var(--border); }
+  .about-label {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .about-label::before {
+    content: '—';
+    color: var(--gold-dim);
+  }
+  .about-text {
+    font-size: 14px; line-height: 1.9;
+    color: #a09880;
+    font-weight: 300;
+  }
+
+  /* ── CATALOG SECTION ── */
+  #catalogo {
+    padding: 120px 48px;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .section-header {
+    display: flex; align-items: baseline;
+    gap: 24px; margin-bottom: 80px;
+  }
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+    font-weight: 300;
+  }
+  .section-title-block {}
+  .section-eyebrow {
+    font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 4px;
+  }
+
+  /* Category filter */
+  .filter-row {
+    display: flex; gap: 4px; margin-bottom: 64px;
+  }
+  .filter-btn {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 10px 22px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+  }
+
+  /* Product grid */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 2px;
+  }
+
+  .product-card {
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .product-card.visible { opacity: 1; transform: none; }
+  .product-card:nth-child(2) { transition-delay: 0.1s; }
+  .product-card:nth-child(3) { transition-delay: 0.2s; }
+  .product-card:nth-child(4) { transition-delay: 0.15s; }
+  .product-card:nth-child(5) { transition-delay: 0.25s; }
+
+  .card-img-wrap {
+    position: relative;
+    padding-top: 110%;
+    overflow: hidden;
+    background: #0a0a0a;
+  }
+  .card-img-wrap img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                filter 0.6s ease;
+    filter: grayscale(30%) brightness(0.85);
+  }
+  .product-card:hover .card-img-wrap img {
+    transform: scale(1.06);
+    filter: grayscale(0%) brightness(1);
+  }
+
+  .card-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, transparent 50%);
+    z-index: 1;
+    transition: opacity 0.4s;
+  }
+  .product-card:hover .card-img-overlay {
+    opacity: 0.5;
+  }
+
+  .card-badge {
+    position: absolute; top: 20px; left: 20px; z-index: 2;
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    background: var(--gold);
+    color: var(--black);
+    padding: 5px 12px;
+    font-weight: 500;
+  }
+  .card-clave {
+    position: absolute; top: 20px; right: 20px; z-index: 2;
+    font-size: 9px; letter-spacing: 2px;
+    color: rgba(255,255,255,0.4);
+    font-family: 'DM Sans', monospace;
+  }
+
+  .card-hover-action {
+    position: absolute; inset: 0; z-index: 3;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .product-card:hover .card-hover-action { opacity: 1; }
+  .card-hover-action button {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 14px 32px;
+    cursor: none;
+    font-weight: 500;
+    transition: background 0.3s;
+  }
+  .card-hover-action button:hover { background: var(--gold-light); }
+
+  .card-body {
+    padding: 28px 28px 32px;
+  }
+  .card-type {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 8px;
+  }
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .card-desc {
+    font-size: 12px;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  .card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .card-price sup {
+    font-size: 14px;
+    vertical-align: super;
+    color: var(--gold-dim);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+  }
+  .card-arrow {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 14px;
+    transition: all 0.3s;
+  }
+  .product-card:hover .card-arrow {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+
+  /* PLACEHOLDER for images */
+  .img-placeholder {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #111 0%, #0d0d0d 100%);
+  }
+  .img-placeholder-icon {
+    font-size: 48px; opacity: 0.15;
+  }
+  .img-placeholder-text {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(201,168,76,0.3);
+  }
+
+  /* ── FEATURED CARD (spans 2 cols) ── */
+  .product-card.featured {
+    grid-column: span 2;
+  }
+  .product-card.featured .card-img-wrap {
+    padding-top: 55%;
+  }
+  @media (max-width: 900px) {
+    .product-card.featured { grid-column: span 1; }
+    .product-card.featured .card-img-wrap { padding-top: 110%; }
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    max-width: 860px; width: 90%;
+    max-height: 85vh;
+    overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+    transform: translateY(30px) scale(0.97);
+    transition: transform 0.4s;
+  }
+  .modal-overlay.open .modal { transform: none; }
+  .modal-img-side {
+    background: #0a0a0a;
+    position: relative;
+    min-height: 400px;
+  }
+  .modal-img-side img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 36px; height: 36px;
+    background: var(--black);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-size: 16px;
+    cursor: none;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10;
+    transition: background 0.3s;
+  }
+  .modal-close:hover { background: var(--gold); color: var(--black); }
+  .modal-info {
+    padding: 40px 36px;
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+  }
+  .modal-eyebrow {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .modal-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .modal-clave {
+    font-size: 10px; letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+  .modal-divider { height: 1px; background: var(--border); margin-bottom: 28px; }
+  .modal-desc {
+    font-size: 14px; line-height: 1.9;
+    color: #a09880; font-weight: 300;
+    margin-bottom: 36px; flex: 1;
+  }
+  .modal-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 300;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .modal-price-note {
+    font-size: 10px; letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+  .modal-btn {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 16px 32px;
+    cursor: none;
+    font-weight: 500;
+    transition: background 0.3s;
+    align-self: flex-start;
+  }
+  .modal-btn:hover { background: var(--gold-light); }
+
+  /* ── TABLET ── */
+  @media (max-width: 900px) {
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .product-card.featured { grid-column: span 2; }
+    .product-card.featured .card-img-wrap { padding-top: 55%; }
+    .about-grid { grid-template-columns: 1fr 1px 1fr; }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 680px) {
+    /* cursor off on touch */
+    .cursor, .cursor-ring { display: none !important; }
+    body { cursor: auto !important; }
+    a, button { cursor: pointer !important; }
+
+    /* nav */
+    nav {
+      padding: 16px 20px;
+      background: rgba(8,8,8,0.98);
+    }
+    .nav-logo { font-size: 22px; letter-spacing: 4px; }
+    .nav-links { display: none; }
+    .nav-tag { font-size: 9px; padding: 5px 10px; letter-spacing: 2px; }
+
+    /* hero */
+    #hero { height: 100svh; padding: 0 20px; text-align: center; }
+    .hero-title { font-size: clamp(64px, 20vw, 100px); letter-spacing: 4px; }
+    .hero-eyebrow { font-size: 9px; letter-spacing: 3px; margin-bottom: 20px; }
+    .hero-sub { font-size: 15px; letter-spacing: 2px; margin-top: 18px; }
+    .hero-corner { display: none; }
+    .hero-scroll { bottom: 32px; }
+
+    /* about */
+    #about { padding: 56px 20px; }
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .about-sep { display: none; }
+    .about-col { padding: 0; }
+    .about-text { font-size: 13px; }
+
+    /* section header */
+    #catalogo { padding: 72px 16px 80px; }
+    .section-header { gap: 14px; margin-bottom: 40px; flex-wrap: wrap; }
+    .section-num { font-size: 52px; }
+    .section-title { font-size: 38px; }
+
+    /* filters */
+    .filter-row { flex-wrap: wrap; gap: 6px; margin-bottom: 36px; }
+    .filter-btn { font-size: 9px; padding: 9px 16px; letter-spacing: 2px; flex: 1; min-width: 80px; text-align: center; }
+
+    /* product grid — single column on mobile */
+    .products-grid { grid-template-columns: 1fr; gap: 2px; }
+    .product-card.featured { grid-column: span 1; }
+    .product-card.featured .card-img-wrap { padding-top: 110%; }
+
+    /* cards */
+    .card-img-wrap { padding-top: 100%; }
+    .card-body { padding: 20px 18px 24px; }
+    .card-name { font-size: 20px; }
+    .card-desc { font-size: 11px; line-height: 1.75; margin-bottom: 18px; }
+    .card-price { font-size: 26px; }
+    .card-type { font-size: 8px; letter-spacing: 3px; }
+    /* always show hover action on mobile (no hover) */
+    .card-hover-action { display: none; }
+
+    /* modal */
+    .modal {
+      grid-template-columns: 1fr;
+      width: 95%;
+      max-height: 90svh;
+      overflow-y: auto;
+    }
+    .modal-img-side { min-height: 260px; position: relative; }
+    .modal-img-side img { position: relative !important; width: 100%; height: 260px; object-fit: cover; display: block; }
+    .modal-close { top: 12px; right: 12px; }
+    .modal-info { padding: 24px 20px 28px; }
+    .modal-name { font-size: 22px; }
+    .modal-price { font-size: 32px; }
+    .modal-desc { font-size: 13px; margin-bottom: 24px; }
+    .modal-btn { width: 100%; text-align: center; padding: 16px; }
+
+    /* contact */
+    #contacto { padding: 72px 20px; }
+    #contacto h2 { font-size: clamp(32px, 9vw, 52px) !important; }
+    #contacto p { font-size: 13px !important; }
+    #contacto div[style*="display:flex"] {
+      flex-direction: column !important;
+      align-items: stretch !important;
+    }
+    #contacto a[href] {
+      text-align: center;
+      padding: 16px 20px !important;
+    }
+
+    /* footer */
+    footer {
+      padding: 40px 20px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .footer-info { text-align: left; }
+    .footer-tagline { font-size: 13px; }
+
+    /* ticker */
+    .ticker-wrap { padding: 12px 0; }
+    .ticker-item { font-size: 9px; letter-spacing: 3px; }
+
+    /* WA button */
+    #waBtn { bottom: 20px !important; right: 20px !important; width: 52px !important; height: 52px !important; }
+  }
+
+  /* ── SMALL PHONES (≤380px) ── */
+  @media (max-width: 380px) {
+    .hero-title { font-size: 58px; }
+    .nav-logo { font-size: 19px; }
+    .nav-tag { display: none; }
+    .card-name { font-size: 18px; }
+    .modal-name { font-size: 19px; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 60px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 5px;
+    color: var(--gold);
+  }
+  .footer-logo span { color: rgba(255,255,255,0.3); }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+  .footer-info {
+    font-size: 10px; letter-spacing: 2px;
+    color: var(--text-muted);
+    text-align: right;
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    background: var(--surface);
+  }
+  .ticker {
+    display: flex; gap: 80px;
+    white-space: nowrap;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker-item {
+    font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold-dim);
+    display: flex; align-items: center; gap: 20px;
+  }
+  .ticker-item::after {
+    content: '✦';
+    color: var(--gold);
+    font-size: 8px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.3); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+<meta name="theme-color" content="#080808">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  a, button { touch-action: manipulation; }
+</style>
+</head>
+<body>
+
+<!-- Custom cursors -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Nav -->
+<nav>
+  <a class="nav-logo" href="#hero">V<span>&</span>Z MODE</a>
+  <ul class="nav-links">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <span class="nav-tag">VOL 1 · 2026</span>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-corner tl"></div>
+  <div class="hero-corner tr"></div>
+  <div class="hero-corner bl"></div>
+  <div class="hero-corner br"></div>
+
+  <p class="hero-eyebrow">Catálogo Oficial · Primavera–Verano 2026</p>
+  <h1 class="hero-title">V<span class="amp">&</span>Z<br>MODE</h1>
+  <p class="hero-sub">Viste tu historia · Define tu estilo</p>
+  <div class="hero-divider"></div>
+  <p class="hero-season">Colección Exclusiva 2026 — Edición Vol. 1</p>
+
+  <div class="hero-scroll">
+    <span>Descubrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <span class="ticker-item">Noir Butterfly</span>
+    <span class="ticker-item">Tokyo Legend</span>
+    <span class="ticker-item">Divine Crimson</span>
+    <span class="ticker-item">Blessed Heritage</span>
+    <span class="ticker-item">Y2K Sad Cloud</span>
+    <span class="ticker-item">Primavera Verano 2026</span>
+    <span class="ticker-item">Colección Exclusiva</span>
+    <span class="ticker-item">Estampados Premium</span>
+    <!-- duplicate -->
+    <span class="ticker-item">Noir Butterfly</span>
+    <span class="ticker-item">Tokyo Legend</span>
+    <span class="ticker-item">Divine Crimson</span>
+    <span class="ticker-item">Blessed Heritage</span>
+    <span class="ticker-item">Y2K Sad Cloud</span>
+    <span class="ticker-item">Primavera Verano 2026</span>
+    <span class="ticker-item">Colección Exclusiva</span>
+    <span class="ticker-item">Estampados Premium</span>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-col">
+      <p class="about-label">Misión</p>
+      <p class="about-text">Ser una marca reconocida por la creatividad, calidad e innovación en estampados de ropa, ofreciendo diseños únicos que permitan a nuestros clientes expresar su estilo y personalidad.</p>
+    </div>
+    <div class="about-sep"></div>
+    <div class="about-col">
+      <p class="about-label">Visión</p>
+      <p class="about-text">Diseñar y elaborar estampados de alta calidad para prendas de vestir, brindando productos originales, duraderos y personalizados que satisfagan las necesidades y gustos de nuestros clientes.</p>
+    </div>
+    <div class="about-sep"></div>
+    <div class="about-col">
+      <p class="about-label">Calidad</p>
+      <p class="about-text">Nos comprometemos a ofrecer estampados con materiales de calidad, acabados resistentes y diseños innovadores, garantizando la satisfacción de nuestros clientes mediante un servicio responsable y puntual.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Catalog -->
+<section id="catalogo" style="max-width:1300px;margin:0 auto;padding:120px 48px;">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <div class="section-title-block">
+      <p class="section-eyebrow">Temporada 2026 · Vol.1</p>
+      <h2 class="section-title">Colección</h2>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="all" onclick="filterProducts('all', this)">Todo</button>
+    <button class="filter-btn" data-filter="hoodie" onclick="filterProducts('hoodie', this)">Hoodies</button>
+    <button class="filter-btn" data-filter="tshirt" onclick="filterProducts('tshirt', this)">T-Shirts</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+
+    <!-- SUD001 -->
+    <div class="product-card" data-cat="hoodie" onclick="openModal('SUD001')">
+      <div class="card-img-wrap">
+        <img src="imagenes/sudadera_mariposa.jpeg" alt="Noir Butterfly" loading="lazy">
+        <div class="card-img-overlay"></div>
+        <span class="card-badge">Hoodie</span>
+        <span class="card-clave">SUD001</span>
+        <div class="card-hover-action"><button>Ver Detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-type">Sudadera Premium</p>
+        <h3 class="card-name">Noir Butterfly</h3>
+        <p class="card-desc">80% algodón peinado · 20% poliéster. Estampado trasero de mariposa entrelazada con motivos florales en tono gris jaspeado.</p>
+        <div class="card-footer">
+          <span class="card-price"><sup>$</sup>650</span>
+          <div class="card-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUD002 -->
+    <div class="product-card" data-cat="hoodie" onclick="openModal('SUD002')">
+      <div class="card-img-wrap">
+        <img src="imagenes/sudadera_dragon.jpeg" alt="Tokyo Legend" loading="lazy">
+        <div class="card-img-overlay"></div>
+        <span class="card-badge">Hoodie</span>
+        <span class="card-clave">SUD002</span>
+        <div class="card-hover-action"><button>Ver Detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-type">Sudadera Premium</p>
+        <h3 class="card-name">Tokyo Legend</h3>
+        <p class="card-desc">Algodón heavyweight beige arena. Dragón oriental e caligrafía japonesa en la espalda. Streetwear de alto gramaje.</p>
+        <div class="card-footer">
+          <span class="card-price"><sup>$</sup>700</span>
+          <div class="card-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLA001 -->
+    <div class="product-card" data-cat="tshirt" onclick="openModal('PLA001')">
+      <div class="card-img-wrap">
+        <img src="imagenes/playera_angel.jpeg" alt="Divine Crimson" loading="lazy">
+        <div class="card-img-overlay"></div>
+        <span class="card-badge">T-Shirt</span>
+        <span class="card-clave">PLA001</span>
+        <div class="card-hover-action"><button>Ver Detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-type">Playera Oversize</p>
+        <h3 class="card-name">Divine Crimson</h3>
+        <p class="card-desc">100% algodón orgánico blanco. Figura angelical carmesí rodeada de lirios — arte clásico con rebeldía urbana.</p>
+        <div class="card-footer">
+          <span class="card-price"><sup>$</sup>450</span>
+          <div class="card-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLA002 -->
+    <div class="product-card" data-cat="tshirt" onclick="openModal('PLA002')">
+      <div class="card-img-wrap">
+        <img src="imagenes/playera_blessed.jpeg" alt="Blessed Heritage" loading="lazy">
+        <div class="card-img-overlay"></div>
+        <span class="card-badge">T-Shirt</span>
+        <span class="card-clave">PLA002</span>
+        <div class="card-hover-action"><button>Ver Detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-type">Playera Clásica</p>
+        <h3 class="card-name">Blessed Heritage</h3>
+        <p class="card-desc">100% algodón hilado en anillos, negro. Escultura alada en grises con tipografía gótica 'Blessed'. Atemporal.</p>
+        <div class="card-footer">
+          <span class="card-price"><sup>$</sup>450</span>
+          <div class="card-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLA003 -->
+    <div class="product-card" data-cat="tshirt" onclick="openModal('PLA003')">
+      <div class="card-img-wrap">
+        <img src="imagenes/playera_sadgirls.jpeg" alt="Y2K Sad Cloud" loading="lazy">
+        <div class="card-img-overlay"></div>
+        <span class="card-badge">T-Shirt</span>
+        <span class="card-clave">PLA003</span>
+        <div class="card-hover-action"><button>Ver Detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-type">Playera Retro</p>
+        <h3 class="card-name">Y2K Sad Cloud</h3>
+        <p class="card-desc">Algodón premium transpirable. Personaje animado en nubes azules con efecto aerógrafo. Tendencia Y2K.</p>
+        <div class="card-footer">
+          <span class="card-price"><sup>$</sup>400</span>
+          <div class="card-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-img-side" id="modalImgSide">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <img id="modalImg" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" src="" alt="">
+      <div class="img-placeholder" id="modalImgPlaceholder" style="display:none;">
+        <div class="img-placeholder-icon" id="modalIcon">👕</div>
+        <div class="img-placeholder-text" id="modalImgText">Producto</div>
+      </div>
+    </div>
+    <div class="modal-info">
+      <p class="modal-eyebrow" id="modalType">Categoría</p>
+      <h2 class="modal-name" id="modalName">Nombre</h2>
+      <p class="modal-clave" id="modalClave">Clave: —</p>
+      <div class="modal-divider"></div>
+      <p class="modal-desc" id="modalDesc">Descripción del producto.</p>
+      <p class="modal-price" id="modalPrice">$000</p>
+      <p class="modal-price-note">Precio en MXN · IVA incluido</p>
+      <button class="modal-btn">Solicitar Pedido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Contact strip -->
+<section id="contacto" style="background:var(--surface);border-top:1px solid var(--border);padding:100px 48px;">
+  <div style="max-width:700px;margin:0 auto;text-align:center;">
+    <p style="font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;">Contáctanos</p>
+    <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);margin-bottom:32px;">Valeria Moreno &nbsp;·&nbsp; Zayda Posadas</p>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(36px,6vw,72px);font-weight:300;line-height:1.1;margin-bottom:28px;">
+      ¿Lista/o para<br><em style="color:var(--gold)">definir tu estilo?</em>
+    </h2>
+    <p style="font-size:13px;line-height:1.9;color:var(--text-muted);margin-bottom:48px;">
+      Cada prenda de V&Z Mode es una declaración. Escríbele a Valeria Moreno o Zayda Posadas para pedidos personalizados, tallas y disponibilidad. ¡Respuesta rápida por WhatsApp!
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://wa.me/5215534615430" target="_blank" style="font-size:10px;letter-spacing:3px;text-transform:uppercase;background:var(--gold);color:var(--black);padding:16px 36px;text-decoration:none;font-weight:500;transition:background 0.3s;">
+        WhatsApp
+      </a>
+      <a href="#catalogo" style="font-size:10px;letter-spacing:3px;text-transform:uppercase;border:1px solid var(--border);color:var(--text-muted);padding:16px 36px;text-decoration:none;transition:all 0.3s;">
+        Ver Catálogo
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div>
+    <div class="footer-logo">V<span>&</span>Z MODE</div>
+    <div class="footer-tagline">Viste tu historia · Define tu estilo</div>
+  </div>
+  <div class="footer-info">
+    Catálogo Oficial Vol. 1<br>
+    Temporada Primavera–Verano 2026<br>
+    <span style="color:var(--gold-dim)">Valeria Moreno · Zayda Posadas</span>
+  </div>
+</footer>
+
+<script>
+  // ── Cursor ──
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+  });
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('button, a, .filter-btn, .product-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '56px'; ring.style.height = '56px';
+      ring.style.borderColor = 'rgba(201,168,76,0.8)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '36px'; ring.style.height = '36px';
+      ring.style.borderColor = 'rgba(201,168,76,0.5)';
+    });
+  });
+
+  // ── Scroll animations ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.about-col, .product-card').forEach(el => observer.observe(el));
+
+  // ── Products data ──
+  const imgSrcs = {
+    SUD001: "imagenes/sudadera_mariposa.jpeg",
+    SUD002: "imagenes/sudadera_dragon.jpeg",
+    PLA001: "imagenes/playera_angel.jpeg",
+    PLA002: "imagenes/playera_blessed.jpeg",
+    PLA003: "imagenes/playera_sadgirls.jpeg"
+  };
+  const products = {
+    SUD001: {
+      name: "Hoodie 'Noir Butterfly'",
+      type: "Sudadera Premium",
+      clave: "SUD001",
+      price: "$650",
+      desc: "Sudadera premium en tono gris jaspeado, confeccionada en mezcla de 80% algodón peinado y 20% poliéster para máxima suavidad. Destaca por su detallado estampado trasero de mariposa entrelazada con motivos florales. Un diseño poético y elegante para un look casual sofisticado.",
+      icon: "🦋"
+    },
+    SUD002: {
+      name: "Hoodie 'Tokyo Legend'",
+      type: "Sudadera Premium",
+      clave: "SUD002",
+      price: "$700",
+      desc: "Pieza exclusiva en color beige arena, fabricada en algodón de alto gramaje (heavyweight) que garantiza durabilidad. Presenta un imponente dragón oriental en la espalda acompañado de caligrafía japonesa. Perfecta para dominar el estilo streetwear.",
+      icon: "🐉"
+    },
+    PLA001: {
+      name: "T-Shirt 'Divine Crimson'",
+      type: "Playera Oversize",
+      clave: "PLA001",
+      price: "$450",
+      desc: "Corte oversize vanguardista en color blanco puro. Elaborada al 100% en algodón orgánico de tacto frío. Su vibrante estampado carmesí muestra una figura angelical rodeada de lirios, fusionando el arte clásico con la rebeldía urbana.",
+      icon: "👼"
+    },
+    PLA002: {
+      name: "T-Shirt 'Blessed Heritage'",
+      type: "Playera Clásica",
+      clave: "PLA002",
+      price: "$450",
+      desc: "Clásica playera negra de manga corta, tejida en 100% algodón hilado en anillos para una textura ultra suave. El reverso exhibe una majestuosa escultura alada en escala de grises, coronada con la tipografía gótica 'Blessed'. Una declaración de estilo atemporal.",
+      icon: "⛩️"
+    },
+    PLA003: {
+      name: "T-Shirt 'Y2K Sad Cloud'",
+      type: "Playera Retro",
+      clave: "PLA003",
+      price: "$400",
+      desc: "Playera negra de corte relajado, confeccionada en algodón premium transpirable. Rinde homenaje a la estética retro con su estampado frontal y personaje animado envuelto en nubes azules con efecto aerógrafo. Ideal para destacar en la tendencia Y2K.",
+      icon: "☁️"
+    }
+  };
+
+  function openModal(id) {
+    const p = products[id];
+    document.getElementById('modalType').textContent = p.type;
+    document.getElementById('modalName').textContent = p.name;
+    document.getElementById('modalClave').textContent = 'Clave: ' + p.clave;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalPrice').textContent = p.price;
+    const imgEl = document.getElementById('modalImg');
+    if (imgEl && imgSrcs[id]) { imgEl.src = imgSrcs[id]; imgEl.style.display='block'; }
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ── Filter ──
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      const match = cat === 'all' || card.dataset.cat === cat;
+      card.style.display = match ? '' : 'none';
+    });
+  }
+
+  // ── Mobile cursor fallback ──
+  if ('ontouchstart' in window) {
+    cursor.style.display = 'none';
+    ring.style.display = 'none';
+    document.body.style.cursor = 'auto';
+  }
+</script>
+
+<!-- WhatsApp Floating Button -->
+<a id="waBtn" href="https://wa.me/5215534615430" target="_blank" title="Escríbenos por WhatsApp"
+   style="position:fixed;bottom:32px;right:32px;z-index:500;
+          width:58px;height:58px;border-radius:50%;
+          background:#25D366;display:flex;align-items:center;justify-content:center;
+          box-shadow:0 4px 24px rgba(37,211,102,0.4);
+          transition:transform 0.3s,box-shadow 0.3s;cursor:none;text-decoration:none;"
+   onmouseenter="this.style.transform='scale(1.12)';this.style.boxShadow='0 8px 32px rgba(37,211,102,0.6)'"
+   onmouseleave="this.style.transform='scale(1)';this.style.boxShadow='0 4px 24px rgba(37,211,102,0.4)'">
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="white" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+</body>
+</html>
